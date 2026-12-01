@@ -5,7 +5,7 @@ Author: GSS
 Mail: gao.hillhill@gmail.com
 Description: 
 Created Time: 3/20/2019 4:50:34 PM
-Last modified: 3/31/2025 5:24:33 PM
+Last modified: 12/1/2026 1:29:13 PM
 """
 
 #defaut setting for scientific caculation
@@ -42,7 +42,8 @@ class CLS_CONFIG:
         print ("version:", hex(a))
         if a&(0x501) != 0x501:
             exit()
-        self.UDP.write_reg_checked ( 10, 0xEFB)
+        #self.UDP.write_reg_checked ( 10, 0xEFB)
+        self.UDP.write_reg_checked ( 44, 0xEFB)
         print ("Jambo frame enabled")
         time.sleep(1)
 
@@ -76,9 +77,10 @@ class CLS_CONFIG:
         self.UDP.write_reg( 0, 1)
         time.sleep(0.001)
         if self.jumbo_flag :
-            self.UDP.write_reg_checked ( 10, 0xEFB)
+            #self.UDP.write_reg_checked ( 10, 0xEFB)
+            self.UDP.write_reg_checked ( 44, 0xEFB)
         else:
-            self.UDP.write_reg_checked ( 10, 0x1FB)
+            self.UDP.write_reg_checked ( 44, 0x1FB)
 
         self.UDP.write_reg_checked ( 5, reg_5_value)
         self.UDP.write_reg_checked (16, tp_sel&0x0000ffff)
@@ -177,11 +179,12 @@ if __name__ == '__main__':
             for st0 in [0]:
                 for st1 in [0]:
                     #cls.CE_CHK_CFG(pls_cs=0, asicdac_en=0, sts=0, snc=0, sg0=sg0, sg1=sg1, st0=st0, st1=st1, sdf=1, dac=0, swdac=0, data_cs=0)
-                    cls.CE_CHK_CFG(pls_cs=1, asicdac_en=1, sts=1, snc=0, sg0=sg0, sg1=sg1, st0=st0, st1=st1, sdf=1, dac=5, sgp=1, swdac=1, data_cs=0)
-                    rawdata = cls.CE_ACQ(val=2000)
+                    cls.CE_CHK_CFG(pls_cs=1, asicdac_en=1, sts=1, snc=0, sg0=sg0, sg1=sg1, st0=st0, st1=st1, sdf=1, dac=0x20, sgp=0, swdac=1, data_cs=0)
+                    cls.UDP.write_reg_checked ( 13, 0) #disable trigger mode
+                    rawdata = cls.CE_ACQ(val=100)
                     #savedir = "D:/uFEMB/Rawdata/RTRMS/"
                     #savedir = "D:/uFEMB/Rawdata/LNRMS_T2T1/"
-                    savedir = "D:/uFEMB/Rawdata/LNSGP05/"
+                    savedir = "D:/uFEMB/Rawdata/data_set1/"
                     if (os.path.exists(savedir)):
                         pass
                     else:

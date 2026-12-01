@@ -5,7 +5,7 @@ Author: GSS
 Mail: gao.hillhill@gmail.com
 Description: 
 Created Time: 3/20/2019 4:52:43 PM
-Last modified: 4/6/2025 3:56:29 PM
+Last modified: 12/1/2026 12:26:54 PM
 """
 
 #defaut setting for scientific caculation
@@ -171,11 +171,13 @@ class CLS_UDP:
                 #smps = len(rawdataPackets) / 2 / 16
                 #dataNtuple =struct.unpack_from(">%dH"%(smps*16),rawdataPackets)
                 smps = len(rawdata) / 2 / 16
+                #print(rawdata[0:4000].hex(" ").upper())
                 dataNtuple =struct.unpack_from(">%dH"%(smps*16),rawdata)
                 if (self.jumbo_flag):
                     pkg_len = int(0x1E06/2)
                 else:
                     pkg_len = int(0x406/2)
+                #print (pkg_len)
                 pkg_index  = []
                 datalength = int( (len(dataNtuple) // pkg_len) -3) * (pkg_len) 
                 i = 0 

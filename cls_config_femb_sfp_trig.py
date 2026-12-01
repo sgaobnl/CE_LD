@@ -5,7 +5,7 @@ Author: GSS
 Mail: gao.hillhill@gmail.com
 Description: 
 Created Time: 3/20/2019 4:50:34 PM
-Last modified: 5/9/2025 12:23:54 PM
+Last modified: 12/1/2026 1:34:06 PM
 """
 
 #defaut setting for scientific caculation
@@ -45,7 +45,8 @@ class CLS_CONFIG:
         if a&(0x501) != 0x501:
             exit()
         self.CE_RST( )
-        self.UDP.write_reg_checked ( 10, 0xEFB)
+        #self.UDP.write_reg_checked ( 10, 0xEFB)
+        self.UDP.write_reg_checked ( 44, 0xEFB)
         print ("Jambo frame enabled")
         time.sleep(1)
 
@@ -80,8 +81,10 @@ class CLS_CONFIG:
 
         time.sleep(0.001)
         if self.jumbo_flag :
+            #self.UDP.write_reg_checked ( 10, 0xEFB)
             self.UDP.write_reg_checked ( 44, 0xEFB)
         else:
+            #self.UDP.write_reg_checked ( 10, 0xEFB)
             self.UDP.write_reg_checked ( 44, 0x1FB)
 
         self.UDP.write_reg_checked ( 5, reg_5_value)
@@ -351,7 +354,7 @@ if __name__ == '__main__':
 #        except OSError:
 #            print ("Error to create folder %s"%savedir)
 #            sys.exit()
-    fdir = "G:/SiPM/"
+    fdir = "D:/uFEMB\Rawdata/trig/"
 
     cls.get_rawdata_trig(fdir = fdir, thr_ds=thr_ds)
 

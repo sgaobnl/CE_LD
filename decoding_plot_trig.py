@@ -5,7 +5,7 @@ Author: GSS
 Mail: gao.hillhill@gmail.com
 Description: 
 Created Time: 3/20/2019 4:50:34 PM
-Last modified: 8/22/2025 10:00:24 AM
+Last modified: 12/1/2026 1:39:39 PM
 """
 
 #defaut setting for scientific caculation
@@ -30,7 +30,7 @@ import numpy as np
 
 while True:
     
-    rawdir = """G:/SiPM/"""
+    rawdir = """D:/uFEMB/Rawdata/trig/"""
     print ("##################################")
     for root, dirs, files in os.walk(rawdir):
         t = datetime.now().strftime("%Y%m%d")
